@@ -1,712 +1,461 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عيادات دكتور نبيه صالح شريف | طب الفم والأسنان</title>
+  <title>عيادات د. نبيه صالح شريف — طب الفم والأسنان</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #f6f9fc;
-      --surface: #ffffff;
-      --navy: #0b1f3a;
-      --navy-2: #12325b;
-      --gold: #d4a338;
-      --gold-soft: rgba(212, 163, 56, 0.14);
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --teal: #0d9488;
-    }
-
-    * {
-      box-sizing: border-box;
+    html {
       scroll-behavior: smooth;
     }
-
     body {
-      margin: 0;
-      font-family: 'Cairo', Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.75;
-    }
-
-    /* Navbar */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(11, 31, 58, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .nav-inner {
-      max-width: 1140px;
-      margin: auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      color: #fff;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand span {
-      color: var(--gold);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .nav-links a {
-      color: rgba(255, 255, 255, 0.88);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--gold);
-    }
-
-    .btn-book {
-      background: var(--gold);
-      color: var(--navy) !important;
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-weight: 800 !important;
-    }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
-      color: #fff;
-      padding: 56px 20px 64px;
-    }
-
-    .hero-inner {
-      max-width: 1140px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: 1.2fr 0.9fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .pill {
-      display: inline-block;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid rgba(212, 163, 56, 0.45);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
-      line-height: 1.25;
-      font-weight: 800;
-    }
-
-    .subtitle {
-      color: var(--gold);
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .hero p {
-      margin: 0 0 22px;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .btn-primary, .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.95rem;
-      transition: 0.2s;
-    }
-
-    .btn-primary {
-      background: var(--gold);
-      color: var(--navy);
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      color: #fff;
-    }
-
-    .btn-outline:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .info-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-    }
-
-    .info-box {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-
-    .info-box small {
-      display: block;
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 0.8rem;
-    }
-
-    .info-box strong {
-      font-size: 0.95rem;
-    }
-
-    /* Doctor Portrait Card */
-    .doctor-card {
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
-      text-align: center;
-    }
-
-    .doctor-photo-wrap {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      aspect-ratio: 4 / 4.5;
-      background: #e2e8f0;
-    }
-
-    .doctor-photo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .doctor-caption {
-      padding: 14px 8px 6px;
-    }
-
-    .doctor-caption h3 {
-      margin: 0 0 4px;
-      color: var(--navy);
-      font-size: 1.2rem;
-    }
-
-    .doctor-caption p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    /* Sections */
-    section {
-      max-width: 1140px;
-      margin: auto;
-      padding: 52px 20px;
-    }
-
-    .sec-head {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 32px;
-    }
-
-    .sec-head h2 {
-      margin: 0 0 8px;
-      color: var(--navy);
-      font-size: 1.8rem;
-      font-weight: 800;
-    }
-
-    .sec-head p {
-      margin: 0;
-      color: var(--muted);
-    }
-
-    /* Services */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-    }
-
-    .service-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .service-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-    }
-
-    .service-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--gold-soft);
-      color: var(--navy);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.15rem;
-      margin-bottom: 14px;
-    }
-
-    .service-card h3 {
-      margin: 0 0 8px;
-      color: var(--navy);
-      font-size: 1.1rem;
-    }
-
-    .service-card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    /* Before / After */
-    .cases-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 22px;
-    }
-
-    .case-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-    }
-
-    .case-stage {
-      position: relative;
-      height: 220px;
-      background: #eef2f7;
-    }
-
-    .case-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .badge-state {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .badge-state.after {
-      background: var(--teal);
-    }
-
-    .case-body {
-      padding: 16px 18px 18px;
-    }
-
-    .case-body h3 {
-      margin: 0 0 6px;
-      color: var(--navy);
-      font-size: 1.08rem;
-    }
-
-    .case-body p {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .toggle-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .toggle-btn {
-      flex: 1;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .toggle-btn.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-
-    /* Booking / Contact */
-    .contact-box {
-      background: linear-gradient(135deg, var(--navy), var(--navy-2));
-      color: #fff;
-      border-radius: 24px;
-      padding: 34px 26px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .contact-box h2 {
-      margin: 0 0 10px;
-      font-size: 1.7rem;
-    }
-
-    .contact-box p {
-      margin: 0 0 18px;
-      color: rgba(255, 255, 255, 0.85);
-    }
-
-    .contact-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .contact-item {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-
-    .contact-item strong {
-      color: var(--gold);
-      display: block;
-      font-size: 0.85rem;
-    }
-
-    footer {
-      text-align: center;
-      padding: 24px 16px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    @media (max-width: 880px) {
-      .hero-inner, .contact-box {
-        grid-template-columns: 1fr;
-      }
+      font-family: 'Cairo', sans-serif;
     }
   </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-900">
 
-  <nav>
-    <div class="nav-inner">
-      <a class="brand" href="#">عيادات <span>د. نبيه صالح شريف</span></a>
-      <div class="nav-links">
-        <a href="#services">الخدمات</a>
-        <a href="#cases">حالات قبل وبعد</a>
-        <a href="#contact">المواعيد والحجز</a>
-        <a class="btn-book" href="tel:01026139819">اتصل الآن</a>
-      </div>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="hero-inner">
-      <div>
-        <div class="pill">ابتسامتك .. صحتك وثقتك</div>
-        <h1>دكتور نبيه صالح شريف</h1>
-        <div class="subtitle">أخصائي طب الفم والأسنان</div>
-        <p>
-          رعاية متكاملة لطب وتجميل الأسنان بأحدث الأساليب الطبية والتعقيم الدقيق لتقديم أفضل النتائج لراحة مرضانا وثقتهم.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn-primary" href="https://wa.me/201026139819" target="_blank" rel="noopener">حجز موعد عبر واتساب</a>
-          <a class="btn-outline" href="#cases">شاهد حالات قبل وبعد</a>
+  <!-- الشريط العلوي -->
+  <header class="bg-slate-950/95 backdrop-blur text-white sticky top-0 z-50 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow-sm">
+          ن
+        </span>
+        <div>
+          <span class="block text-base md:text-lg font-extrabold tracking-tight text-white leading-none">
+            عيادات د. نبيه صالح شريف
+          </span>
+          <span class="block text-[11px] text-amber-300/90 mt-1">
+            أخصائي طب الفم والأسنان — أعلى صن سيت
+          </span>
         </div>
+      </a>
 
-        <div class="info-strip">
-          <div class="info-box">
-            <small>العنوان</small>
-            <strong>أعلى سن سيت</strong>
-          </div>
-          <div class="info-box">
-            <small>للحجز والاستفسار</small>
-            <strong>01026139819</strong>
-          </div>
-          <div class="info-box">
-            <small>المواعيد</small>
-            <strong>يومياً ما عدا الجمعة (6 م – 11 م)</strong>
-          </div>
-        </div>
-      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-200">
+        <a href="#about" class="hover:text-amber-400 transition">عن الدكتور</a>
+        <a href="#services" class="hover:text-amber-400 transition">الخدمات</a>
+        <a href="#cases" class="hover:text-amber-400 transition">حالات قبل وبعد</a>
+        <a href="#contact" class="hover:text-amber-400 transition">المواعيد والحجز</a>
+      </nav>
 
-      <div class="doctor-card">
-        <div class="doctor-photo-wrap">
-          <!-- استبدل src بصورة الدكتور الواضحة مثل doctor.jpg عند رفعها للمستودع -->
-          <img id="doctorImg" src="doctor.jpg" alt="دكتور نبيه صالح شريف - أخصائي طب الفم والأسنان" onerror="setDoctorFallback(this)" />
-        </div>
-        <div class="doctor-caption">
-          <h3>د. نبيه صالح شريف</h3>
-          <p>أخصائي طب الفم والأسنان • أعلى سن سيت</p>
-        </div>
+      <div class="flex items-center gap-2">
+        <a
+          href="https://wa.me/201026139819"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
+        >
+          واتساب
+        </a>
+        <a
+          href="tel:01026139819"
+          class="inline-flex items-center px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs md:text-sm font-extrabold transition shadow"
+        >
+          اتصل: 01026139819
+        </a>
       </div>
     </div>
   </header>
 
-  <section id="services">
-    <div class="sec-head">
-      <h2>خدمات العيادة</h2>
-      <p>نقدم مجموعة متكاملة من خدمات طب وتجميل الأسنان بمعايير طبية دقيقة.</p>
-    </div>
-
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-icon">01</div>
-        <h3>زراعة الأسنان</h3>
-        <p>تعويض الأسنان المفقودة بتركيبات ثابتة ومستقرة تحافظ على الفك وتمنح مظهراً ووظيفة طبيعية.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">02</div>
-        <h3>تركيبات ثابتة ومتحركة</h3>
-        <p>تركيبات عالية الجودة متناسقة مع لون الأسنان الطبيعية لاستعادة كفاءة المضغ والابتسامة.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">03</div>
-        <h3>تجميل الأسنان</h3>
-        <p>تحسين شكل ولون الأسنان وتناسق الابتسامة بطرق حديثة وآمنة تحافظ على بنية السن.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">04</div>
-        <h3>حشوات تجميلية</h3>
-        <p>علاج التسوس وترميم الأسنان بحشوات تجميلية بلون مطابق للسن الطبيعي.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">05</div>
-        <h3>علاج اللثة</h3>
-        <p>الوقاية وعلاج التهابات اللثة والحفاظ على صحتها ودعمها للأسنان على المدى الطويل.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">06</div>
-        <h3>علاج العصب</h3>
-        <p>علاج جذور وعصب الأسنان بدقة وراحة لتسكين الألم والحفاظ على السن الطبيعي.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="cases">
-    <div class="sec-head">
-      <h2>حالات قبل وبعد</h2>
-      <p>اضغط على زر «قبل» أو «بعد» في كل حالة لمقارنة النتيجة بوضوح.</p>
-    </div>
-
-    <div class="cases-grid">
-      <!-- الحالة 1 -->
-      <article class="case-card" data-before="before1.jpg" data-after="after1.jpg" data-title="تجميل وتنسيق الابتسامة">
-        <div class="case-stage">
-          <span class="badge-state after" id="badge-1">بعد</span>
-          <img id="img-1" src="after1.jpg" alt="حالة تجميل الابتسامة - بعد" onerror="renderCaseSvg(this, 'بعد', 'تجميل وتنسيق الابتسامة', '#0d9488')" />
+  <!-- القسم الرئيسي -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-bl from-slate-950 via-slate-900 to-blue-950 text-white py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 bg-amber-500/15 text-amber-300 border border-amber-400/30 text-xs font-bold px-4 py-1.5 rounded-full">
+          <span>رعاية متخصصة في طب الفم والأسنان</span>
         </div>
-        <div class="case-body">
-          <h3>تجميل وتنسيق الابتسامة</h3>
-          <p>تحسين مظهر الأسنان الأمامية وتناسق اللون والشكل للحصول على ابتسامة طبيعية.</p>
-          <div class="toggle-row">
-            <button type="button" class="toggle-btn" onclick="switchCase(1, 'before', this)">قبل</button>
-            <button type="button" class="toggle-btn active" onclick="switchCase(1, 'after', this)">بعد</button>
-          </div>
-        </div>
-      </article>
 
-      <!-- الحالة 2 -->
-      <article class="case-card" data-before="before2.jpg" data-after="after2.jpg" data-title="حشوات تجميلية وترميم">
-        <div class="case-stage">
-          <span class="badge-state after" id="badge-2">بعد</span>
-          <img id="img-2" src="after2.jpg" alt="حالة حشوات تجميلية - بعد" onerror="renderCaseSvg(this, 'بعد', 'حشوات تجميلية وترميم', '#0284c7')" />
-        </div>
-        <div class="case-body">
-          <h3>حشوات تجميلية وترميم</h3>
-          <p>استعادة شكل السن المتآكل وحمايته بحشوات تجميلية متينة ومتناسقة.</p>
-          <div class="toggle-row">
-            <button type="button" class="toggle-btn" onclick="switchCase(2, 'before', this)">قبل</button>
-            <button type="button" class="toggle-btn active" onclick="switchCase(2, 'after', this)">بعد</button>
-          </div>
-        </div>
-      </article>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight">
+          ابتسامة صحية وجمالية
+          <span class="block text-amber-400 mt-1">بدقة طبية وراحة تامة</span>
+        </h1>
 
-      <!-- الحالة 3 -->
-      <article class="case-card" data-before="before3.jpg" data-after="after3.jpg" data-title="تركيبات وزراعة الأسنان">
-        <div class="case-stage">
-          <span class="badge-state after" id="badge-3">بعد</span>
-          <img id="img-3" src="after3.jpg" alt="حالة تركيبات الأسنان - بعد" onerror="renderCaseSvg(this, 'بعد', 'تركيبات وزراعة الأسنان', '#b45309')" />
-        </div>
-        <div class="case-body">
-          <h3>تركيبات وزراعة الأسنان</h3>
-          <p>تعويض الفجوات بتركيبات دقيقة تمنح راحة كاملة وثباتاً ومظهراً أنيقاً.</p>
-          <div class="toggle-row">
-            <button type="button" class="toggle-btn" onclick="switchCase(3, 'before', this)">قبل</button>
-            <button type="button" class="toggle-btn active" onclick="switchCase(3, 'after', this)">بعد</button>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="contact-box">
-      <div>
-        <h2>احجز موعدك الآن</h2>
-        <p>
-          يسعدنا استقبالكم في عيادات دكتور نبيه صالح شريف لطب الفم والأسنان للإجابة عن استفساراتكم وتحديد الموعد المناسب.
+        <p class="text-slate-300 text-base md:text-lg leading-relaxed max-w-2xl">
+          في عيادات د. نبيه صالح شريف نقدم حلولاً علاجية وتجميلية متكاملة للأسنان واللثة وفق معايير دقيقة وتعقيم متكامل، لنمنحك نتيجة طبيعية تدوم بثقة.
         </p>
-        <div class="hero-actions" style="margin-bottom:0;">
-          <a class="btn-primary" href="tel:01026139819">اتصال: 01026139819</a>
-          <a class="btn-outline" href="https://wa.me/201026139819" target="_blank" rel="noopener">تواصل واتساب</a>
+
+        <div class="flex flex-wrap gap-3.5 pt-1">
+          <a
+            href="tel:01026139819"
+            class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl transition shadow-lg shadow-amber-500/20 text-sm md:text-base"
+          >
+            احجز موعدك الآن
+          </a>
+          <a
+            href="https://wa.me/201026139819"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3.5 rounded-xl transition text-sm md:text-base"
+          >
+            حجز عبر واتساب
+          </a>
+          <a
+            href="#cases"
+            class="bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold px-6 py-3.5 rounded-xl transition text-sm md:text-base"
+          >
+            استعرض الحالات
+          </a>
+        </div>
+
+        <!-- شريط معلومات سريع -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/10 text-sm">
+          <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
+            <span class="block text-xs text-slate-400">موقع العيادة</span>
+            <span class="font-bold text-white mt-0.5 block">أعلى صن سيت</span>
+          </div>
+          <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
+            <span class="block text-xs text-slate-400">رقم الحجز المباشر</span>
+            <span class="font-bold text-amber-300 mt-0.5 block" dir="ltr">01026139819</span>
+          </div>
+          <div class="bg-white/5 rounded-xl p-3.5 border border-white/10">
+            <span class="block text-xs text-slate-400">التخصص</span>
+            <span class="font-bold text-white mt-0.5 block">طب الفم والأسنان</span>
+          </div>
         </div>
       </div>
 
-      <div class="contact-list">
-        <div class="contact-item">
-          <strong>العنوان</strong>
-          أعلى سن سيت
-        </div>
-        <div class="contact-item">
-          <strong>رقم التليفون</strong>
-          01026139819
-        </div>
-        <div class="contact-item">
-          <strong>مواعيد العمل</strong>
-          كل يوم ما عدا الجمعة — من الساعة 6 مساءً حتى 11 مساءً
+      <!-- بطاقة صورة الدكتور -->
+      <div class="lg:col-span-5">
+        <div class="bg-white/5 backdrop-blur border border-white/15 rounded-3xl p-4 shadow-2xl">
+          <div class="relative overflow-hidden rounded-2xl bg-slate-800">
+            <img
+              src="doctor.jpg"
+              alt="دكتور نبيه صالح شريف - أخصائي طب الفم والأسنان"
+              class="w-full h-80 sm:h-96 object-cover object-top"
+            />
+          </div>
+          <div class="pt-4 pb-1 px-2 text-center">
+            <h2 class="text-lg font-extrabold text-white">د. نبيه صالح شريف</h2>
+            <p class="text-xs sm:text-sm text-amber-300 font-semibold mt-0.5">
+              أخصائي طب الفم والأسنان — أعلى صن سيت
+            </p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    عيادات دكتور نبيه صالح شريف • أخصائي طب الفم والأسنان • أعلى سن سيت • 01026139819
+  <!-- نبذة عن العيادة والدكتور -->
+  <section id="about" class="py-16 bg-white border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600 bg-amber-50 px-3 py-1 rounded-full">
+            لماذا عيادات د. نبيه صالح شريف؟
+          </span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-snug">
+            منهج علاجي يجمع بين الدقة الطبية واللمسة الجمالية الطبيعية
+          </h2>
+          <p class="text-slate-600 leading-relaxed text-base">
+            نولي اهتماماً كاملاً بكل تفصيلة من لحظة الفحص والتشخيص وحتى متابعة النتيجة النهائية، مع الحرص على شرح الخيارات العلاجية بوضوح واختيار ما يناسب حالة كل مريض بأعلى درجات الأمان والراحة.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <h3 class="font-bold text-slate-900 text-base">تشخيص وخطة واضحة</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">تقييم دقيق للحالة وتوضيح خطوات العلاج والمدة المتوقعة قبل البدء.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <h3 class="font-bold text-slate-900 text-base">تعقيم ومعايير أمان</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">التزام صارم ببروتوكولات التعقيم وحماية الأدوات والمواد الطبية.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <h3 class="font-bold text-slate-900 text-base">مظهر طبيعي متناسق</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">مراعاة لون وشكل الأسنان وتناسقها مع ملامح الوجه وراحة الإطباق.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <h3 class="font-bold text-slate-900 text-base">سهولة التواصل والحجز</h3>
+            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">موقع واضح في أعلى صن سيت وحجز مباشر عبر الهاتف أو واتساب.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الخدمات الطبية -->
+  <section id="services" class="py-16 md:py-20 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold text-blue-900 bg-blue-100 px-3.5 py-1 rounded-full">
+          الخدمات التخصصية
+        </span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-3">
+          خدمات متكاملة لطب الفم والأسنان
+        </h2>
+        <p class="text-slate-600 mt-2 text-sm md:text-base">
+          نقدم باقة شاملة من الخدمات العلاجية والترميمية والتجميلية بأسلوب حديث
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- خدمة 1 -->
+        <div class="bg-white rounded-2xl p-6 md:p-7 shadow-sm border border-slate-200/80 hover:border-amber-400/60 hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">01 • تعويض الأسنان</span>
+              <span class="text-xs font-bold text-amber-600">ثبات عالٍ</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900">زراعة الأسنان</h3>
+            <p class="text-slate-600 text-sm md:text-base mt-2 leading-relaxed">
+              تعويض الأسنان المفقودة بجذور صناعية متينة تحافظ على عظم الفك وتمنح قوة مضغ ومظهراً قريباً جداً من الأسنان الطبيعية دون التأثير على الأسنان المجاورة.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-slate-500">استشارة وفحص شامل</span>
+            <a href="tel:01026139819" class="text-sm font-extrabold text-blue-950 hover:text-amber-600 transition">
+              احجز استشارة ←
+            </a>
+          </div>
+        </div>
+
+        <!-- خدمة 2 -->
+        <div class="bg-white rounded-2xl p-6 md:p-7 shadow-sm border border-slate-200/80 hover:border-amber-400/60 hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">02 • ترميم وظيفي وجمالي</span>
+              <span class="text-xs font-bold text-amber-600">تصميم دقيق</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900">تركيبات الأسنان الثابتة والمتحركة</h3>
+            <p class="text-slate-600 text-sm md:text-base mt-2 leading-relaxed">
+              تصنيع وتركيب التيجان والجسور والتركيبات المتكاملة بدقة عالية لتعويض الفجوات واستعادة كفاءة المضغ والراحة اليومية مع انسجام كامل مع لون الأسنان.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-slate-500">توافق لوني ووظيفي</span>
+            <a href="tel:01026139819" class="text-sm font-extrabold text-blue-950 hover:text-amber-600 transition">
+              احجز استشارة ←
+            </a>
+          </div>
+        </div>
+
+        <!-- خدمة 3 -->
+        <div class="bg-white rounded-2xl p-6 md:p-7 shadow-sm border border-slate-200/80 hover:border-amber-400/60 hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">03 • علاج وترميم</span>
+              <span class="text-xs font-bold text-amber-600">لون مطابق للسن</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900">حشوات تجميلية وعلاج التسوس</h3>
+            <p class="text-slate-600 text-sm md:text-base mt-2 leading-relaxed">
+              إزالة التسوس وعلاج الضروس والأسنان المتآكلة باستخدام حشوات تجميلية عالية المتانة تحافظ على بنية السن وتعيد شكله الطبيعي دون آثار معدنية ظاهرة.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-slate-500">حماية ومظهر طبيعي</span>
+            <a href="tel:01026139819" class="text-sm font-extrabold text-blue-950 hover:text-amber-600 transition">
+              احجز استشارة ←
+            </a>
+          </div>
+        </div>
+
+        <!-- خدمة 4 -->
+        <div class="bg-white rounded-2xl p-6 md:p-7 shadow-sm border border-slate-200/80 hover:border-amber-400/60 hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">04 • جماليات الابتسامة</span>
+              <span class="text-xs font-bold text-amber-600">نتائج متوازنة</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900">تجميل وتنسيق الابتسامة</h3>
+            <p class="text-slate-600 text-sm md:text-base mt-2 leading-relaxed">
+              تحسين مظهر الأسنان وتناسق الحواف واللون والشكل العام للحصول على ابتسامة مشرقة ومريحة تحافظ على الطابع الطبيعي للوجه.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-slate-500">تناسق جمالي مخصص</span>
+            <a href="tel:01026139819" class="text-sm font-extrabold text-blue-950 hover:text-amber-600 transition">
+              احجز استشارة ←
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- حالات قبل وبعد -->
+  <section id="cases" class="py-16 md:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold text-amber-700 bg-amber-100 px-3.5 py-1 rounded-full">
+          معرض النتائج
+        </span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-3">
+          حالات قبل وبعد
+        </h2>
+        <p class="text-slate-600 mt-2 text-sm md:text-base">
+          استعرض الحالات المتاحة واستخدم أزرار «قبل» و«بعد» للتبديل في عرض كل حالة
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- الحالة الأولى -->
+        <div class="bg-slate-50 rounded-2xl shadow-sm overflow-hidden border border-slate-200 flex flex-col">
+          <div class="relative h-64 sm:h-72 bg-slate-200 overflow-hidden">
+            <img
+              id="img-case1"
+              src="case1.jpg"
+              data-before="case1.jpg"
+              data-after="case1.jpg"
+              alt="حالة علاج وتجميل الأسنان"
+              class="w-full h-full object-cover transition duration-300"
+            />
+            <span
+              id="badge-case1"
+              class="absolute top-3 right-3 bg-slate-950/85 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow"
+            >
+              عرض الحالة الأولى
+            </span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg md:text-xl font-extrabold text-slate-900">حالة علاج وتجميل الأسنان</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                متابعة وتحسين شكل الأسنان وتناسقها ضمن خطة علاجية مدروسة.
+              </p>
+            </div>
+
+            <div class="flex gap-3 mt-5">
+              <button
+                type="button"
+                onclick="setCaseView('case1', 'before')"
+                class="flex-1 py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-sm font-bold transition"
+              >
+                قبل
+              </button>
+              <button
+                type="button"
+                onclick="setCaseView('case1', 'after')"
+                class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition"
+              >
+                بعد
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- الحالة الثانية -->
+        <div class="bg-slate-50 rounded-2xl shadow-sm overflow-hidden border border-slate-200 flex flex-col">
+          <div class="relative h-64 sm:h-72 bg-slate-200 overflow-hidden">
+            <img
+              id="img-case2"
+              src="case2.jpg"
+              data-before="case2.jpg"
+              data-after="case2.jpg"
+              alt="حالة قبل وبعد الحشو"
+              class="w-full h-full object-cover transition duration-300"
+            />
+            <span
+              id="badge-case2"
+              class="absolute top-3 right-3 bg-slate-950/85 text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow"
+            >
+              قبل وبعد — الحشو
+            </span>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg md:text-xl font-extrabold text-slate-900">حالة قبل وبعد الحشو</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                ترميم الضروس وحمايتها بحشوات تجميلية متناسقة تعيد الشكل والوظيفة.
+              </p>
+            </div>
+
+            <div class="flex gap-3 mt-5">
+              <button
+                type="button"
+                onclick="setCaseView('case2', 'before')"
+                class="flex-1 py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-sm font-bold transition"
+              >
+                قبل
+              </button>
+              <button
+                type="button"
+                onclick="setCaseView('case2', 'after')"
+                class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition"
+              >
+                بعد
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- التواصل والحجز -->
+  <section id="contact" class="py-16 bg-slate-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-3">
+        <span class="text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-400/20 px-3.5 py-1 rounded-full">
+          تواصل وحجز المواعيد
+        </span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-white">
+          احجز موعدك في عيادات د. نبيه صالح شريف
+        </h2>
+        <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+          للاستفسار عن الخدمات أو حجز موعد للكشف والاستشارة، يمكنك التواصل مباشرة عبر الهاتف أو واتساب.
+        </p>
+
+        <div class="pt-2 space-y-2 text-sm md:text-base">
+          <p><strong class="text-amber-300">العنوان:</strong> أعلى صن سيت</p>
+          <p>
+            <strong class="text-amber-300">رقم الهاتف:</strong>
+            <a href="tel:01026139819" class="underline hover:text-amber-300 transition" dir="ltr">01026139819</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-white/5 border border-white/10 rounded-2xl p-6 space-y-4">
+        <h3 class="text-lg font-extrabold text-white">حجز سريع ومباشر</h3>
+        <p class="text-xs sm:text-sm text-slate-300">
+          اضغط على الوسيلة المناسبة لك للتواصل الفوري مع العيادة:
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a
+            href="tel:01026139819"
+            class="flex-1 text-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-3 px-4 rounded-xl transition text-sm"
+          >
+            اتصال هاتفي
+          </a>
+          <a
+            href="https://wa.me/201026139819"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-4 rounded-xl transition text-sm"
+          >
+            محادثة واتساب
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <footer class="bg-slate-950 text-slate-400 py-7 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <p>عيادات د. نبيه صالح شريف — أخصائي طب الفم والأسنان | أعلى صن سيت</p>
+      <p dir="ltr" class="text-slate-300 font-semibold">01026139819</p>
+    </div>
   </footer>
 
   <script>
-    function setDoctorFallback(img) {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="675" viewBox="0 0 600 675">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#0b1f3a"/>
-              <stop offset="100%" stop-color="#1e40af"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="675" fill="url(#g)"/>
-          <circle cx="300" cy="235" r="92" fill="#e2e8f0"/>
-          <path d="M140 535 C140 410, 460 410, 460 535 Z" fill="#ffffff"/>
-          <text x="300" y="595" text-anchor="middle" fill="#fbbf24" font-family="Tahoma, Arial, sans-serif" font-size="26" font-weight="bold">د. نبيه صالح شريف</text>
-          <text x="300" y="632" text-anchor="middle" fill="#e2e8f0" font-family="Tahoma, Arial, sans-serif" font-size="19">أخصائي طب الفم والأسنان</text>
-        </svg>
-      `;
-      img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
-    function renderCaseSvg(img, stateText, titleText, accentColor) {
-      const isBefore = stateText === 'قبل';
-      const bgColor = isBefore ? '#334155' : '#0f172a';
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380">
-          <rect width="640" height="380" fill="${bgColor}"/>
-          <rect x="30" y="30" width="580" height="320" rx="22" fill="rgba(255,255,255,0.06)" stroke="${accentColor}" stroke-width="2"/>
-          <text x="320" y="140" text-anchor="middle" fill="${accentColor}" font-family="Tahoma, Arial, sans-serif" font-size="34" font-weight="bold">${stateText}</text>
-          <text x="320" y="195" text-anchor="middle" fill="#ffffff" font-family="Tahoma, Arial, sans-serif" font-size="25" font-weight="bold">${titleText}</text>
-          <text x="320" y="242" text-anchor="middle" fill="#cbd5e1" font-family="Tahoma, Arial, sans-serif" font-size="17">ارفع صورة (${isBefore ? 'قبل' : 'بعد'}) لتظهر هنا مباشرة</text>
-        </svg>
-      `;
-      img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
-    function switchCase(caseNum, mode, btnEl) {
-      const card = btnEl.closest('.case-card');
-      const img = document.getElementById(img-${caseNum});
-      const badge = document.getElementById(badge-${caseNum});
-      const buttons = card.querySelectorAll('.toggle-btn');
-      const title = card.dataset.title;
-
-      buttons.forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
+    function setCaseView(caseId, mode) {
+      const img = document.getElementById('img-' + caseId);
+      const badge = document.getElementById('badge-' + caseId);
+      if (!img) return;
 
       if (mode === 'before') {
-        badge.textContent = 'قبل';
-        badge.classList.remove('after');
-        img.onerror = function () {
-          renderCaseSvg(img, 'قبل', title, '#f59e0b');
-        };
-        img.src = card.dataset.before;
+        img.src = img.dataset.before;
+        if (badge) badge.textContent = 'قبل';
       } else {
-        badge.textContent = 'بعد';
-        badge.classList.add('after');
-        img.onerror = function () {
-          renderCaseSvg(img, 'بعد', title, '#0d9488');
-        };
-        img.src = card.dataset.after;
+        img.src = img.dataset.after;
+        if (badge) badge.textContent = 'بعد';
       }
     }
   </script>
