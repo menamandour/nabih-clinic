@@ -16,46 +16,46 @@
       font-family: 'Cairo', sans-serif;
       overflow-x: hidden;
     }
-    .doctor-photo {
+    .doctor-frame-img {
       width: 100%;
-      max-height: 360px;
+      max-height: 390px;
       object-fit: contain;
       object-position: center;
       display: block;
       margin: 0 auto;
     }
-    .service-card {
+    .interactive-card {
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .service-card:hover {
+    .interactive-card:hover {
       transform: translateY(-4px);
     }
   </style>
 </head>
-<body class="bg-[#f8fafc] text-slate-800 antialiased selection:bg-sky-200 selection:text-slate-900">
+<body class="bg-[#f4f9fb] text-slate-800 antialiased selection:bg-teal-200 selection:text-slate-900">
 
-  <!-- الشريط العلوي الفاتح -->
-  <header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200/80 shadow-2xs">
+  <!-- الشريط العلوي -->
+  <header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-teal-100 shadow-2xs">
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-2.5 shrink-0">
-        <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-600 to-cyan-500 text-white font-black flex items-center justify-center text-lg shadow-sm">
+        <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-600 to-cyan-500 text-white font-black flex items-center justify-center text-lg shadow-sm">
           ن
         </span>
         <div class="leading-tight">
           <span class="block text-sm sm:text-base md:text-lg font-extrabold text-slate-900">
             عيادات د. نبيه صالح شريف
           </span>
-          <span class="hidden sm:block text-[11px] text-sky-700 font-semibold">
+          <span class="hidden sm:block text-[11px] text-teal-700 font-bold">
             أخصائي طب الفم والأسنان — أعلى صن سيت
           </span>
         </div>
       </a>
 
       <nav class="hidden lg:flex items-center gap-6 text-sm font-bold text-slate-600">
-        <a href="#about" class="hover:text-sky-700 transition">عن الدكتور</a>
-        <a href="#services" class="hover:text-sky-700 transition">الخدمات</a>
-        <a href="#cases" class="hover:text-sky-700 transition">حالات قبل وبعد</a>
-        <a href="#contact" class="hover:text-sky-700 transition">المواعيد والحجز</a>
+        <a href="#about" class="hover:text-teal-700 transition">عن العيادة</a>
+        <a href="#services" class="hover:text-teal-700 transition">الخدمات (8)</a>
+        <a href="#cases" class="hover:text-teal-700 transition">حالات قبل وبعد</a>
+        <a href="#contact" class="hover:text-teal-700 transition">الحجز والتواصل</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -63,13 +63,13 @@
           href="https://wa.me/201026139819"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-xs"
+          class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shadow-2xs"
         >
           واتساب
         </a>
         <a
           href="tel:01026139819"
-          class="inline-flex items-center px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 text-xs sm:text-sm font-extrabold transition shadow-xs"
+          class="inline-flex items-center px-3.5 py-2 rounded-xl bg-gradient-to-l from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 text-slate-900 text-xs sm:text-sm font-extrabold transition shadow-2xs"
         >
           01026139819
         </a>
@@ -77,27 +77,28 @@
     </div>
 
     <!-- شريط تنقل سريع للموبايل والتابلت -->
-    <div class="lg:hidden border-t border-slate-100 bg-sky-50/70">
-      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-2 text-xs font-bold text-slate-700 overflow-x-auto">
-        <a href="#about" class="hover:text-sky-700 whitespace-nowrap py-1">عن الدكتور</a>
-        <a href="#services" class="hover:text-sky-700 whitespace-nowrap py-1">الخدمات (8)</a>
-        <a href="#cases" class="hover:text-sky-700 whitespace-nowrap py-1">قبل وبعد</a>
-        <a href="#contact" class="hover:text-sky-700 whitespace-nowrap py-1">الحجز</a>
+    <div class="lg:hidden border-t border-teal-50 bg-teal-50/60">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-2 text-xs font-extrabold text-slate-700 overflow-x-auto">
+        <a href="#about" class="hover:text-teal-700 whitespace-nowrap py-1 px-2 rounded-lg hover:bg-white transition">عن العيادة</a>
+        <a href="#services" class="hover:text-teal-700 whitespace-nowrap py-1 px-2 rounded-lg hover:bg-white transition">الخدمات (8)</a>
+        <a href="#cases" class="hover:text-teal-700 whitespace-nowrap py-1 px-2 rounded-lg hover:bg-white transition">قبل وبعد</a>
+        <a href="#contact" class="hover:text-teal-700 whitespace-nowrap py-1 px-2 rounded-lg hover:bg-white transition">احجز الآن</a>
       </div>
     </div>
   </header>
 
-  <!-- القسم الرئيسي الفاتح -->
-  <section id="top" class="relative overflow-hidden bg-gradient-to-bl from-sky-50 via-white to-amber-50/60 py-14 md:py-20 border-b border-slate-200/70">
-    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+  <!-- القسم الرئيسي -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-bl from-teal-50/90 via-white to-amber-50/70 py-12 md:py-20 border-b border-teal-100/80">
+    <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7 space-y-5">
-        <span class="inline-flex items-center gap-2 bg-sky-100/90 text-sky-900 border border-sky-200 text-xs font-extrabold px-4 py-1.5 rounded-full">
+        <div class="inline-flex items-center gap-2 bg-teal-100/80 text-teal-900 border border-teal-200/80 text-xs font-extrabold px-4 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-teal-600"></span>
           <span>أخصائي طب الفم والأسنان — أعلى صن سيت</span>
-        </span>
+        </div>
 
         <h1 class="text-3xl sm:text-4xl md:text-5xl font-black leading-tight tracking-tight text-slate-900">
           ابتسامة صحية وجمالية
-          <span class="block text-sky-700 mt-1">
+          <span class="block bg-gradient-to-l from-teal-700 to-cyan-600 bg-clip-text text-transparent mt-1">
             بدقة طبية وراحة تامة
           </span>
         </h1>
@@ -109,7 +110,7 @@
         <div class="flex flex-wrap gap-3 pt-1">
           <a
             href="tel:01026139819"
-            class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold px-6 py-3.5 rounded-xl text-sm transition shadow-md shadow-amber-400/20"
+            class="bg-gradient-to-l from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 text-slate-900 font-extrabold px-6 py-3.5 rounded-2xl text-sm transition shadow-md shadow-amber-400/20"
           >
             احجز الآن: 01026139819
           </a>
@@ -117,48 +118,52 @@
             href="https://wa.me/201026139819"
             target="_blank"
             rel="noopener noreferrer"
-            class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition shadow-sm"
+            class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3.5 rounded-2xl text-sm transition shadow-sm"
           >
             حجز عبر واتساب
           </a>
           <a
             href="#services"
-            class="bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-bold px-5 py-3.5 rounded-xl text-sm transition shadow-2xs"
+            class="bg-white hover:bg-teal-50/60 border border-teal-200 text-teal-900 font-bold px-5 py-3.5 rounded-2xl text-sm transition shadow-2xs"
           >
-            اكتشف الخدمات
+            استعراض الخدمات
           </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-slate-200/80 text-sm">
-          <div class="bg-white/90 hover:bg-white transition rounded-2xl p-3.5 border border-slate-200/80 shadow-2xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-teal-100 text-sm">
+          <div class="bg-white rounded-2xl p-3.5 border border-teal-100 shadow-2xs">
             <span class="block text-xs text-slate-500 font-semibold">موقع العيادة</span>
             <span class="font-extrabold text-slate-900 mt-0.5 block">أعلى صن سيت</span>
           </div>
-          <div class="bg-white/90 hover:bg-white transition rounded-2xl p-3.5 border border-slate-200/80 shadow-2xs">
+          <div class="bg-white rounded-2xl p-3.5 border border-teal-100 shadow-2xs">
             <span class="block text-xs text-slate-500 font-semibold">رقم الحجز المباشر</span>
-            <span class="font-extrabold text-sky-800 mt-0.5 block" dir="ltr">01026139819</span>
+            <span class="font-extrabold text-teal-800 mt-0.5 block" dir="ltr">01026139819</span>
           </div>
-          <div class="bg-white/90 hover:bg-white transition rounded-2xl p-3.5 border border-slate-200/80 shadow-2xs">
+          <div class="bg-white rounded-2xl p-3.5 border border-teal-100 shadow-2xs">
             <span class="block text-xs text-slate-500 font-semibold">التخصص</span>
             <span class="font-extrabold text-slate-900 mt-0.5 block">طب الفم والأسنان</span>
           </div>
         </div>
       </div>
 
-      <!-- بطاقة صورة الدكتور كاملة -->
+      <!-- تصميم جديد ومتكامل لصورة الدكتور كاملة -->
       <div class="lg:col-span-5 flex justify-center">
-        <div class="w-full max-w-md bg-white border border-slate-200/90 rounded-3xl p-3.5 shadow-xl shadow-sky-900/5">
-          <div class="w-full overflow-hidden rounded-2xl bg-slate-100 ring-1 ring-slate-200/70 p-1.5">
+        <div class="w-full max-w-md rounded-[2rem] bg-gradient-to-b from-teal-600/10 via-white to-amber-300/15 p-3 border border-teal-200/80 shadow-xl shadow-teal-900/5">
+          <div class="rounded-[1.5rem] bg-gradient-to-b from-slate-100 to-teal-50/70 p-2.5 border border-slate-200/70">
             <img
               src="doctor.jpg"
               alt="دكتور نبيه صالح شريف - أخصائي طب الفم والأسنان"
-              class="doctor-photo rounded-xl"
+              class="doctor-frame-img rounded-xl"
             />
           </div>
-          <div class="pt-3.5 pb-1 text-center">
-            <h2 class="text-lg font-extrabold text-slate-900">د. نبيه صالح شريف</h2>
-            <p class="text-xs sm:text-sm text-sky-700 font-bold mt-0.5">
-              أخصائي طب الفم والأسنان — أعلى صن سيت
+
+          <div class="mt-3 rounded-2xl bg-white border border-teal-100 px-4 py-3 text-center shadow-2xs">
+            <span class="inline-block text-[11px] font-extrabold text-teal-700 bg-teal-50 border border-teal-100 px-3 py-0.5 rounded-full mb-1">
+              أعلى صن سيت
+            </span>
+            <h2 class="text-lg font-black text-slate-900">د. نبيه صالح شريف</h2>
+            <p class="text-xs sm:text-sm text-slate-600 font-bold mt-0.5">
+              أخصائي طب الفم والأسنان
             </p>
           </div>
         </div>
@@ -166,15 +171,15 @@
     </div>
   </section>
 
-  <!-- عن الدكتور والعيادة -->
-  <section id="about" class="py-16 bg-white border-b border-slate-200/70">
+  <!-- عن العيادة والدكتور -->
+  <section id="about" class="py-16 bg-white border-b border-teal-100/80">
     <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-5 space-y-3.5">
-        <span class="inline-block text-xs font-extrabold text-sky-800 bg-sky-100 px-3.5 py-1 rounded-full">
-          عن العيادة والدكتور
+        <span class="inline-block text-xs font-extrabold text-teal-800 bg-teal-100 px-3.5 py-1 rounded-full">
+          لماذا تختار عيادتنا؟
         </span>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-snug">
-          خبرة طبية واهتمام حقيقي براحة كل مريض
+        <h2 class="text-2xl md:text-3xl font-black text-slate-900 leading-snug">
+          رعاية طبية دقيقة واهتمام حقيقي براحة كل مريض
         </h2>
         <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
           في عيادات د. نبيه صالح شريف نضع صحة الفم والأسنان والنتيجة الجمالية الطبيعية في مقدمة أولوياتنا، مع شرح واضح لكل خطوة علاجية وتوفير بيئة طبية مريحة وموثوقة.
@@ -182,19 +187,19 @@
       </div>
 
       <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div class="p-5 rounded-2xl bg-sky-50/50 border border-sky-100 shadow-2xs">
+        <div class="p-5 rounded-2xl bg-teal-50/50 border border-teal-100 shadow-2xs">
           <h3 class="font-extrabold text-slate-900 text-base">تشخيص وخطة واضحة</h3>
           <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">فحص دقيق وتحديد الخطة العلاجية الأنسب لكل حالة بوضوح وشفافية.</p>
         </div>
-        <div class="p-5 rounded-2xl bg-amber-50/50 border border-amber-100 shadow-2xs">
+        <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-100 shadow-2xs">
           <h3 class="font-extrabold text-slate-900 text-base">تعقيم ومعايير أمان</h3>
           <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">التزام كامل ببروتوكولات التعقيم وحماية الأدوات والمواد الطبية.</p>
         </div>
-        <div class="p-5 rounded-2xl bg-amber-50/50 border border-amber-100 shadow-2xs">
+        <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-100 shadow-2xs">
           <h3 class="font-extrabold text-slate-900 text-base">مظهر طبيعي متوازن</h3>
           <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">حرص على تناسق اللون والشكل مع الأسنان الطبيعية وراحة الإطباق.</p>
         </div>
-        <div class="p-5 rounded-2xl bg-sky-50/50 border border-sky-100 shadow-2xs">
+        <div class="p-5 rounded-2xl bg-teal-50/50 border border-teal-100 shadow-2xs">
           <h3 class="font-extrabold text-slate-900 text-base">سهولة التواصل والحجز</h3>
           <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">العيادة في أعلى صن سيت مع حجز مباشر وسريع عبر الهاتف أو واتساب.</p>
         </div>
@@ -203,10 +208,10 @@
   </section>
 
   <!-- الخدمات الطبية الموسعة (8 خدمات) -->
-  <section id="services" class="py-16 md:py-20 bg-gradient-to-b from-slate-50 to-sky-50/40">
+  <section id="services" class="py-16 md:py-20 bg-gradient-to-b from-[#f4f9fb] to-teal-50/50">
     <div class="max-w-6xl mx-auto px-4">
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="inline-block text-xs font-extrabold text-sky-800 bg-sky-100 px-3.5 py-1 rounded-full">
+        <span class="inline-block text-xs font-extrabold text-teal-800 bg-teal-100 px-3.5 py-1 rounded-full">
           خدمات متكاملة
         </span>
         <h2 class="text-2xl md:text-3xl font-black text-slate-900 mt-2.5">
@@ -219,10 +224,10 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <!-- 1 -->
-        <div class="service-card bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs hover:border-sky-400 hover:shadow-lg flex flex-col justify-between">
+        <div class="interactive-card bg-white p-6 rounded-2xl border border-teal-100 shadow-2xs hover:border-teal-400 hover:shadow-lg flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-100">01</span>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-100">01</span>
               <span class="text-xs font-bold text-amber-600">ثبات عالٍ</span>
             </div>
             <h3 class="text-lg font-extrabold text-slate-900">زراعة الأسنان</h3>
@@ -231,17 +236,17 @@
             </p>
           </div>
           <div class="pt-4 mt-4 border-t border-slate-100">
-            <a href="tel:01026139819" class="text-xs font-extrabold text-sky-800 hover:text-amber-600 transition">
+            <a href="tel:01026139819" class="text-xs font-extrabold text-teal-800 hover:text-amber-600 transition">
               احجز استشارة ←
             </a>
           </div>
         </div>
 
         <!-- 2 -->
-        <div class="service-card bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs hover:border-sky-400 hover:shadow-lg flex flex-col justify-between">
+        <div class="interactive-card bg-white p-6 rounded-2xl border border-teal-100 shadow-2xs hover:border-teal-400 hover:shadow-lg flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-100">02</span>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-100">02</span>
               <span class="text-xs font-bold text-amber-600">تصميم دقيق</span>
             </div>
             <h3 class="text-lg font-extrabold text-slate-900">تركيبات الأسنان</h3>
@@ -250,17 +255,17 @@
             </p>
           </div>
           <div class="pt-4 mt-4 border-t border-slate-100">
-            <a href="tel:01026139819" class="text-xs font-extrabold text-sky-800 hover:text-amber-600 transition">
+            <a href="tel:01026139819" class="text-xs font-extrabold text-teal-800 hover:text-amber-600 transition">
               احجز استشارة ←
             </a>
           </div>
         </div>
 
         <!-- 3 -->
-        <div class="service-card bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs hover:border-sky-400 hover:shadow-lg flex flex-col justify-between">
+        <div class="interactive-card bg-white p-6 rounded-2xl border border-teal-100 shadow-2xs hover:border-teal-400 hover:shadow-lg flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-100">03</span>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-100">03</span>
               <span class="text-xs font-bold text-amber-600">لون طبيعي</span>
             </div>
             <h3 class="text-lg font-extrabold text-slate-900">حشوات تجميلية وترميم</h3>
@@ -269,17 +274,17 @@
             </p>
           </div>
           <div class="pt-4 mt-4 border-t border-slate-100">
-            <a href="tel:01026139819" class="text-xs font-extrabold text-sky-800 hover:text-amber-600 transition">
+            <a href="tel:01026139819" class="text-xs font-extrabold text-teal-800 hover:text-amber-600 transition">
               احجز استشارة ←
             </a>
           </div>
         </div>
 
         <!-- 4 -->
-        <div class="service-card bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs hover:border-sky-400 hover:shadow-lg flex flex-col justify-between">
+        <div class="interactive-card bg-white p-6 rounded-2xl border border-teal-100 shadow-2xs hover:border-teal-400 hover:shadow-lg flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-100">04</span>
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-100">04</span>
               <span class="text-xs font-bold text-amber-600">نتائج متوازنة</span>
             </div>
             <h3 class="text-lg font-extrabold text-slate-900">تجميل وتنسيق الابتسامة</h3>
@@ -288,18 +293,18 @@
             </p>
           </div>
           <div class="pt-4 mt-4 border-t border-slate-100">
-            <a href="tel:01026139819" class="text-xs font-extrabold text-sky-800 hover:text-amber-600 transition">
+            <a href="tel:01026139819" class="text-xs font-extrabold text-teal-800 hover:text-amber-600 transition">
               احجز استشارة ←
             </a>
           </div>
         </div>
 
         <!-- 5 -->
-        <div class="service-card bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs hover:border-sky-400 hover:shadow-lg flex flex-col justify-between">
+        <div class="interactive-card bg-white p-6 rounded-2xl border border-teal-100 shadow-2xs hover:border-teal-400 hover:shadow-lg flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-100">05</span>
-              <span class="text-xs font-bold text-sky-700">علاج تحفظي</span>
+              <span class="text-xs font-bold text-teal-700">علاج تحفظي</span>
             </div>
             <h3 class="text-lg font-extrabold text-slate-900">علاج الجذور والعصب</h3>
             <p class="text-sm text-slate-600 mt-2 leading-relaxed">
@@ -307,18 +312,18 @@
             </p>
           </div>
           <div class="pt-4 mt-4 border-t border-slate-100">
-            <a href="tel:01026139819" class="text-xs font-extrabold text-sky-800 hover:text-amber-600 transition">
+            <a href="tel:01026139819" class="text-xs font-extrabold text-teal-800 hover:text-amber-600 transition">
               احجز استشارة ←
             </a>
           </div>
         </div>
 
         <!-- 6 -->
-        <div class="service-card bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs hover:border-sky-400 hover:shadow-lg flex flex-col justify-between">
+        <div class="interactive-card bg-white p-6 rounded-2xl border border-teal-100 shadow-2xs hover:border-teal-400 hover:shadow-lg flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-100">06</span>
-              <span class="text-xs font-bold text-sky-700">وقاية ونظافة</span>
+              <span class="text-xs font-bold text-teal-700">وقاية ونظافة</span>
             </div>
             <h3 class="text-lg font-extrabold text-slate-900">تنظيف وتلميع الأسنان</h3>
             <p class="text-sm text-slate-600 mt-2 leading-relaxed">
@@ -326,18 +331,18 @@
             </p>
           </div>
           <div class="pt-4 mt-4 border-t border-slate-100">
-            <a href="tel:01026139819" class="text-xs font-extrabold text-sky-800 hover:text-amber-600 transition">
+            <a href="tel:01026139819" class="text-xs font-extrabold text-teal-800 hover:text-amber-600 transition">
               احجز استشارة ←
             </a>
           </div>
         </div>
 
         <!-- 7 -->
-        <div class="service-card bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs hover:border-sky-400 hover:shadow-lg flex flex-col justify-between">
+        <div class="interactive-card bg-white p-6 rounded-2xl border border-teal-100 shadow-2xs hover:border-teal-400 hover:shadow-lg flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-100">07</span>
-              <span class="text-xs font-bold text-sky-700">صحة اللثة</span>
+              <span class="text-xs font-bold text-teal-700">صحة اللثة</span>
             </div>
             <h3 class="text-lg font-extrabold text-slate-900">علاج أمراض اللثة</h3>
             <p class="text-sm text-slate-600 mt-2 leading-relaxed">
@@ -345,18 +350,18 @@
             </p>
           </div>
           <div class="pt-4 mt-4 border-t border-slate-100">
-            <a href="tel:01026139819" class="text-xs font-extrabold text-sky-800 hover:text-amber-600 transition">
+            <a href="tel:01026139819" class="text-xs font-extrabold text-teal-800 hover:text-amber-600 transition">
               احجز استشارة ←
             </a>
           </div>
         </div>
 
         <!-- 8 -->
-        <div class="service-card bg-white p-6 rounded-2xl border border-slate-200/90 shadow-xs hover:border-sky-400 hover:shadow-lg flex flex-col justify-between">
+        <div class="interactive-card bg-white p-6 rounded-2xl border border-teal-100 shadow-2xs hover:border-teal-400 hover:shadow-lg flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-100">08</span>
-              <span class="text-xs font-bold text-sky-700">رعاية لطيفة</span>
+              <span class="text-xs font-bold text-teal-700">رعاية لطيفة</span>
             </div>
             <h3 class="text-lg font-extrabold text-slate-900">رعاية أسنان الأطفال</h3>
             <p class="text-sm text-slate-600 mt-2 leading-relaxed">
@@ -364,7 +369,7 @@
             </p>
           </div>
           <div class="pt-4 mt-4 border-t border-slate-100">
-            <a href="tel:01026139819" class="text-xs font-extrabold text-sky-800 hover:text-amber-600 transition">
+            <a href="tel:01026139819" class="text-xs font-extrabold text-teal-800 hover:text-amber-600 transition">
               احجز استشارة ←
             </a>
           </div>
@@ -374,7 +379,7 @@
   </section>
 
   <!-- حالات قبل وبعد -->
-  <section id="cases" class="py-16 md:py-20 bg-white border-t border-slate-200/70">
+  <section id="cases" class="py-16 md:py-20 bg-white border-t border-teal-100/80">
     <div class="max-w-6xl mx-auto px-4">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="inline-block text-xs font-extrabold text-amber-800 bg-amber-100 px-3.5 py-1 rounded-full">
@@ -390,19 +395,19 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
         <!-- الحالة الأولى -->
-        <div class="bg-slate-50/80 rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
-          <div class="relative h-64 sm:h-72 bg-sky-50 overflow-hidden">
+        <div class="bg-white rounded-3xl border border-teal-100 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
+          <div class="relative h-64 sm:h-72 bg-teal-50/60 overflow-hidden">
             <img
               id="img-case1"
               src="case1.jpg"
               alt="حالة علاج وتجميل الأسنان"
               class="w-full h-full object-cover transition duration-300"
             />
-            <span id="badge-case1" class="absolute top-3.5 right-3.5 bg-white/95 text-slate-900 border border-slate-200 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-xs">
+            <span id="badge-case1" class="absolute top-3.5 right-3.5 bg-white/95 text-slate-900 border border-teal-100 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-2xs">
               قبل وبعد
             </span>
           </div>
-          <div class="p-6 flex-1 flex flex-col justify-between bg-white">
+          <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
               <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">حالة علاج وتجميل الأسنان</h3>
               <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
@@ -413,14 +418,14 @@
               <button
                 type="button"
                 onclick="setCaseView('case1', 'before')"
-                class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-sm font-bold transition"
+                class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-sm font-bold transition"
               >
                 قبل
               </button>
               <button
                 type="button"
                 onclick="setCaseView('case1', 'after')"
-                class="flex-1 py-2.5 px-4 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-sm font-bold transition shadow-2xs"
+                class="flex-1 py-2.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-sm font-bold transition shadow-2xs"
               >
                 بعد
               </button>
@@ -429,19 +434,19 @@
         </div>
 
         <!-- الحالة الثانية -->
-        <div class="bg-slate-50/80 rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
-          <div class="relative h-64 sm:h-72 bg-sky-50 overflow-hidden">
+        <div class="bg-white rounded-3xl border border-teal-100 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
+          <div class="relative h-64 sm:h-72 bg-teal-50/60 overflow-hidden">
             <img
               id="img-case2"
               src="case2.jpg"
               alt="قبل وبعد الحشو"
               class="w-full h-full object-cover transition duration-300"
             />
-            <span id="badge-case2" class="absolute top-3.5 right-3.5 bg-white/95 text-slate-900 border border-slate-200 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-xs">
+            <span id="badge-case2" class="absolute top-3.5 right-3.5 bg-white/95 text-slate-900 border border-teal-100 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-2xs">
               قبل وبعد الحشو
             </span>
           </div>
-          <div class="p-6 flex-1 flex flex-col justify-between bg-white">
+          <div class="p-6 flex-1 flex flex-col justify-between">
             <div>
               <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">قبل وبعد الحشو</h3>
               <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
@@ -452,14 +457,14 @@
               <button
                 type="button"
                 onclick="setCaseView('case2', 'before')"
-                class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-sm font-bold transition"
+                class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-sm font-bold transition"
               >
                 قبل
               </button>
               <button
                 type="button"
                 onclick="setCaseView('case2', 'after')"
-                class="flex-1 py-2.5 px-4 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-sm font-bold transition shadow-2xs"
+                class="flex-1 py-2.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-sm font-bold transition shadow-2xs"
               >
                 بعد
               </button>
@@ -470,11 +475,11 @@
     </div>
   </section>
 
-  <!-- التواصل والحجز الفاتح -->
-  <section id="contact" class="py-16 bg-gradient-to-bl from-sky-50 via-white to-amber-50/70 border-t border-slate-200/80">
+  <!-- التواصل والحجز -->
+  <section id="contact" class="py-16 bg-gradient-to-bl from-teal-50/90 via-white to-amber-50/70 border-t border-teal-100">
     <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-7 space-y-3">
-        <span class="inline-block text-xs font-extrabold text-sky-800 bg-sky-100 border border-sky-200 px-3.5 py-1 rounded-full">
+        <span class="inline-block text-xs font-extrabold text-teal-800 bg-teal-100 border border-teal-200 px-3.5 py-1 rounded-full">
           حجز المواعيد والاستفسارات
         </span>
         <h2 class="text-2xl md:text-3xl font-black text-slate-900">
@@ -487,12 +492,12 @@
           <p><strong class="text-slate-900">العنوان:</strong> <span class="text-slate-700 font-semibold">أعلى صن سيت</span></p>
           <p>
             <strong class="text-slate-900">رقم الهاتف:</strong>
-            <a href="tel:01026139819" class="underline font-bold text-sky-800 hover:text-sky-600 transition" dir="ltr">01026139819</a>
+            <a href="tel:01026139819" class="underline font-bold text-teal-800 hover:text-teal-600 transition" dir="ltr">01026139819</a>
           </p>
         </div>
       </div>
 
-      <div class="lg:col-span-5 bg-white border border-slate-200/90 rounded-3xl p-6 space-y-4 shadow-lg shadow-sky-900/5">
+      <div class="lg:col-span-5 bg-white border border-teal-100 rounded-3xl p-6 space-y-4 shadow-lg shadow-teal-900/5">
         <h3 class="text-lg font-extrabold text-slate-900">حجز سريع ومباشر</h3>
         <p class="text-xs sm:text-sm text-slate-600">
           اختاري وسيلة التواصل المناسبة لتأكيد الموعد بسرعة:
@@ -500,7 +505,7 @@
         <div class="flex flex-col sm:flex-row gap-3">
           <a
             href="tel:01026139819"
-            class="flex-1 text-center bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold py-3 px-4 rounded-xl text-sm transition shadow-2xs"
+            class="flex-1 text-center bg-gradient-to-l from-amber-400 to-amber-300 hover:from-amber-300 hover:to-amber-200 text-slate-900 font-extrabold py-3 px-4 rounded-xl text-sm transition shadow-2xs"
           >
             اتصال: 01026139819
           </a>
@@ -517,11 +522,11 @@
     </div>
   </section>
 
-  <!-- الفوتر الفاتح -->
-  <footer class="bg-white text-slate-600 py-6 text-xs sm:text-sm border-t border-slate-200">
+  <!-- الفوتر -->
+  <footer class="bg-white text-slate-600 py-6 text-xs sm:text-sm border-t border-teal-100">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
       <p class="font-semibold text-slate-700">عيادات د. نبيه صالح شريف — أخصائي طب الفم والأسنان | أعلى صن سيت</p>
-      <p dir="ltr" class="text-sky-800 font-extrabold">01026139819</p>
+      <p dir="ltr" class="text-teal-800 font-extrabold">01026139819</p>
     </div>
   </footer>
 
